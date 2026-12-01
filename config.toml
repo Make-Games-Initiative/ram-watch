@@ -1,0 +1,82 @@
+# ram-watch configuration.  Secrets never go here -- use env vars or .env (gitignored).
+
+[general]
+data_dir = "./data"            # overridden by env RAM_WATCH_DATA (the container sets /data)
+interval_minutes = 30          # floor is 15 (politeness); lower values are raised to 15
+ending_soon_minutes = 60       # re-alert a matching auction once when it ends within this window
+final_check_minutes = 10       # eBay API re-check this long before an auction ends
+
+[price]
+# Cap is the ITEM price per module EXCLUDING shipping.
+# For auctions the cap applies to the CURRENT BID per module.
+cap_per_module = 250.0
+# Shipping above this per module => verdict "ship-high" (alerted separately, never a match).
+shipping_max_per_module = 40.0
+price_drop_min = 1.0           # re-alert when $/module drops by at least this much
+
+[reference]
+# Optional sanity reference points seeded into the price history.
+sold = [
+  { date = "2026-10-05", price = 232.50, note = "example: observed eBay auction end, 64GB LRDIMM (shipping not recorded)" },
+]
+
+# ---------------------------------------------------------------- sources
+# One table per adapter; set enabled = false to switch one off.
+# `fixture` names a file under --fixtures DIR for offline dry-runs/tests.
+#
+# The store adapters (pcserverandparts, atech, jsonld) ship DISABLED as examples.
+# Before enabling one, check that the site's Terms of Use permit automated access;
+# robots.txt compliance alone is not permission.  Disabled adapters are skipped
+# in --fixtures runs too.
+
+[sources.ebay]
+enabled = true
+environment = "production"     # or "sandbox"; env EBAY_ENV overrides
+marketplace = "EBAY_US"
+ship_to_zip = ""               # optional, e.g. "94105" -> eBay returns shipping cost to you
+limit = 100
+category_ids = ""              # optional eBay category filter; blank = all categories
+queries = [
+  "64GB LRDIMM DDR4 2666",
+  "64GB PC4-2666V-L",
+  "64GB 4DRx4 LRDIMM",
+  "64GB PC4-2933Y-L LRDIMM",
+  "64GB PC4-3200AA-L LRDIMM",
+  "MTA72ASS8G72LZ",
+  "M386A8K40",
+  "HMAA8GL7",
+  "CT64G4LFQ4266",
+]
+fixture = "ebay_search.json"
+
+[sources.pcserverandparts]
+enabled = false                # example adapter; check the site's terms before enabling
+max_pages = 8                  # plain category pages only (faceted filters are robots-disallowed)
+fixture = "pcserverandparts_ddr4.html"
+
+[sources.atech]
+enabled = false                # example adapter; check the site's terms before enabling
+queries = ["64GB LRDIMM 2666", "64GB LRDIMM 2933", "64GB LRDIMM 3200"]
+limit = 10
+fixture = "atech_suggest.json"
+
+[sources.jsonld]
+# Generic schema.org Product JSON-LD reader for product pages you list yourself,
+# e.g. urls = ["https://shop.example.com/product/123"].  No crawling or search.
+enabled = false
+urls = []
+fixture = "jsonld_product.html"
+
+# ---------------------------------------------------------------- notifiers
+# alerts.jsonl + digest.md/digest.html in data_dir are always written.
+[notify]
+contact = ""                   # optional email/URL appended to the User-Agent so sites can reach you
+
+[notify.webhook]               # Rocket.Chat incoming webhook (Slack-compatible JSON)
+enabled = false
+url_env = "RAM_WATCH_WEBHOOK_URL"
+
+[notify.ntfy]
+enabled = false
+topic_url_env = "RAM_WATCH_NTFY_URL"     # e.g. https://ntfy.sh/your-secret-topic
+token_env = "RAM_WATCH_NTFY_TOKEN"       # optional access token

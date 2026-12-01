@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- SYNTHETIC fixture: mimics the structure of a BigCommerce category page
+     (article[data-entity-id] cards with data-name / data-product-price,
+     h3.card-title links and spec chips). Titles, prices and URLs are made up. -->
+<html><body>
+<ul class="productGrid">
+  <li><article class="card pcsp-snippet" data-entity-id="1001" data-name="Example 64GB PC4-2933Y-L 4DRx4 HMAA8GL7CPR4N-WM" data-product-price="219.99">
+    <h3 class="card-title"><a href="https://example.com/store/example-64gb-pc4-2933y-l-4drx4/">Example 64GB PC4-2933Y-L 4DRx4 HMAA8GL7CPR4N-WM</a></h3>
+    <div class="pcsp-snippet__eyebrow"><span>DDR4</span><span>Load Reduced Registered ECC</span></div>
+    <ul><li class="pcsp-snippet__spec">64GB</li><li class="pcsp-snippet__spec">2933 MHz</li><li class="pcsp-snippet__spec">4DRx4</li></ul>
+  </article></li>
+  <li><article class="card pcsp-snippet" data-entity-id="1002" data-name="Example 64GB PC4-2666V-L 4DRx4 LRDIMM M386A8K40BM2-CTD" data-product-price="649.99">
+    <h3 class="card-title"><a href="https://example.com/store/example-64gb-pc4-2666v-l-lrdimm/">Example 64GB PC4-2666V-L 4DRx4 LRDIMM M386A8K40BM2-CTD</a></h3>
+    <div class="pcsp-snippet__eyebrow"><span>DDR4</span><span>Load Reduced Registered ECC</span></div>
+    <ul><li class="pcsp-snippet__spec">64GB</li><li class="pcsp-snippet__spec">2666 MHz</li><li class="pcsp-snippet__spec">4DRx4</li></ul>
+  </article></li>
+  <li><article class="card pcsp-snippet" data-entity-id="1003" data-name="Example 32GB 2Rx4 PC4-3200AA-R DDR4 ECC REG RDIMM M393A4K40DB3-CWE" data-product-price="99.99">
+    <h3 class="card-title"><a href="https://example.com/store/example-32gb-rdimm/">Example 32GB 2Rx4 PC4-3200AA-R DDR4 ECC REG RDIMM M393A4K40DB3-CWE</a></h3>
+    <div class="pcsp-snippet__eyebrow"><span>DDR4</span><span>Registered ECC</span></div>
+    <ul><li class="pcsp-snippet__spec">32GB</li><li class="pcsp-snippet__spec">3200 MHz</li><li class="pcsp-snippet__spec">2Rx4</li></ul>
+  </article></li>
+  <li><article class="card pcsp-snippet" data-entity-id="1004" data-name="Example 16GB 2Rx8 PC4-2933Y-U DDR4 UDIMM Desktop Memory" data-product-price="39.99">
+    <h3 class="card-title"><a href="https://example.com/store/example-16gb-udimm/">Example 16GB 2Rx8 PC4-2933Y-U DDR4 UDIMM Desktop Memory</a></h3>
+    <div class="pcsp-snippet__eyebrow"><span>DDR4</span><span>Unbuffered</span></div>
+    <ul><li class="pcsp-snippet__spec">16GB</li><li class="pcsp-snippet__spec">2933 MHz</li><li class="pcsp-snippet__spec">2Rx8</li></ul>
+  </article></li>
+  <li><article class="card pcsp-snippet" data-entity-id="1005" data-name="Example 64GB PC4-2666V-L LRDIMM (price on request)" data-product-price="">
+    <h3 class="card-title"><a href="https://example.com/store/example-64gb-no-price/">Example 64GB PC4-2666V-L LRDIMM (price on request)</a></h3>
+  </article></li>
+  <!-- malformed cards: no data-name / no entity id; the adapter must skip them -->
+  <li><article class="card pcsp-snippet" data-entity-id="1006" data-product-price="10.00"></article></li>
+  <li><article class="card pcsp-snippet" data-name="Orphan card without an id" data-product-price="10.00"></article></li>
+</ul>
+</body></html>

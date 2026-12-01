@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- SYNTHETIC fixture: a product page carrying schema.org Product JSON-LD, the only
+     part the jsonld adapter reads. Name, MPN, price and URLs are made up. -->
+<html><head>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList",
+ "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Memory", "item": "https://example.com/memory"}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+  {"@type": "Organization", "name": "Example Store", "url": "https://example.com/"},
+  {"@type": "Product", "name": "Example 64GB 4DRx4 PC4-2666V-L DDR4 LRDIMM", "mpn": "M386A8K40BM2-CTD",
+   "offers": {"@type": "Offer", "price": "595.00", "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/RefurbishedCondition",
+              "url": "https://example.com/product/3001"}}
+]}
+</script>
+<script type="application/ld+json">{ this block is not valid JSON and must be skipped }</script>
+<script type="application/ld+json">
+{"@type": "Product", "name": "Example 64GB LRDIMM priced in euros", "mpn": "EX-EUR",
+ "offers": {"price": "500.00", "priceCurrency": "EUR", "url": "https://example.com/product/3002"}}
+</script>
+</head><body><h1>Example 64GB 4DRx4 PC4-2666V-L DDR4 LRDIMM</h1></body></html>

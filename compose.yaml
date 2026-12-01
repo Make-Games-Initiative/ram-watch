@@ -1,0 +1,21 @@
+# docker compose up -d --build
+# Data lives in ./data next to this file so it survives image rebuilds.
+services:
+  ram-watch:
+    build: .
+    image: ram-watch:0.1.0
+    container_name: ram-watch
+    restart: unless-stopped
+    env_file:
+      - .env                             # EBAY_CLIENT_ID / EBAY_CLIENT_SECRET / RAM_WATCH_WEBHOOK_URL ...
+    environment:
+      RAM_WATCH_DATA: /data
+    volumes:
+      - ./data:/data
+      # optional: edit config without rebuilding
+      # - ./config.toml:/app/config.toml:ro
+    mem_limit: 512m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "3" }

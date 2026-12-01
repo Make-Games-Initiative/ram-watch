@@ -1,0 +1,74 @@
+{
+  "_comment": "SYNTHETIC fixture shaped like an eBay Browse API item_summary/search response (field names per the API docs). Not real listings.",
+  "total": 7,
+  "itemSummaries": [
+    {
+      "itemId": "v1|100000000001|0",
+      "title": "Micron 64GB 4DRx4 PC4-2666V-L DDR4 LRDIMM MTA72ASS8G72LZ-2G6J2 Server RAM",
+      "price": {"value": "180.00", "currency": "USD"},
+      "currentBidPrice": {"value": "180.00", "currency": "USD"},
+      "bidCount": 7,
+      "buyingOptions": ["AUCTION"],
+      "itemEndDate": "2026-10-27T20:30:00.000Z",
+      "shippingOptions": [{"shippingCostType": "FIXED", "shippingCost": {"value": "12.00", "currency": "USD"}}],
+      "itemWebUrl": "https://www.ebay.com/itm/100000000001",
+      "condition": "Used",
+      "seller": {"username": "example_seller_a"}
+    },
+    {
+      "itemId": "v1|100000000002|0",
+      "title": "Lot of 4 Samsung 64GB 4DRx4 PC4-2666V-L LRDIMM M386A8K40BM2-CTD7Y 256GB",
+      "price": {"value": "880.00", "currency": "USD"},
+      "buyingOptions": ["FIXED_PRICE", "BEST_OFFER"],
+      "shippingOptions": [{"shippingCostType": "FIXED", "shippingCost": {"value": "20.00", "currency": "USD"}}],
+      "itemWebUrl": "https://www.ebay.com/itm/100000000002",
+      "condition": "Used",
+      "seller": {"username": "example_seller_b"}
+    },
+    {
+      "itemId": "v1|100000000003|0",
+      "title": "SK hynix 64GB PC4-2666V-L LRDIMM 4DRx4 HMAA8GL7AMR4N-VK",
+      "price": {"value": "230.00", "currency": "USD"},
+      "buyingOptions": ["FIXED_PRICE"],
+      "shippingOptions": [{"shippingCostType": "FIXED", "shippingCost": {"value": "65.00", "currency": "USD"}}],
+      "itemWebUrl": "https://www.ebay.com/itm/100000000003",
+      "condition": "Used"
+    },
+    {
+      "itemId": "v1|100000000004|0",
+      "title": "64GB DDR4 PC4-2666V-R/L ECC Server Memory 4DRx4",
+      "price": {"value": "150.00", "currency": "USD"},
+      "buyingOptions": ["FIXED_PRICE"],
+      "shippingOptions": [{"shippingCostType": "FREE"}],
+      "itemWebUrl": "https://www.ebay.com/itm/100000000004",
+      "condition": "Used"
+    },
+    {
+      "itemId": "v1|100000000005|0",
+      "title": "Samsung 64GB 2Rx4 PC4-2933Y-R DDR4 ECC RDIMM M393A8G40MB2-CVF",
+      "price": {"value": "90.00", "currency": "USD"},
+      "buyingOptions": ["FIXED_PRICE"],
+      "shippingOptions": [{"shippingCostType": "FREE"}],
+      "itemWebUrl": "https://www.ebay.com/itm/100000000005"
+    },
+    {
+      "itemId": "v1|100000000006|0",
+      "title": "Micron 64GB PC4-2666V-L LRDIMM 4DRx4 x4",
+      "price": {"value": "600.00", "currency": "USD"},
+      "buyingOptions": ["FIXED_PRICE"],
+      "shippingOptions": [{"shippingCostType": "FIXED", "shippingCost": {"value": "15.00", "currency": "USD"}}],
+      "itemWebUrl": "https://www.ebay.com/itm/100000000006"
+    },
+    {
+      "itemId": "v1|100000000007|0",
+      "title": "Samsung 64GB 4DRx4 PC4-2666V-L LRDIMM M386A8K40CM2-CTD",
+      "price": {"value": "232.50", "currency": "USD"},
+      "currentBidPrice": {"value": "232.50", "currency": "USD"},
+      "bidCount": 11,
+      "buyingOptions": ["AUCTION"],
+      "itemEndDate": "2026-10-27T09:00:00.000Z",
+      "shippingOptions": [{"shippingCostType": "CALCULATED"}],
+      "itemWebUrl": "https://www.ebay.com/itm/100000000007"
+    }
+  ]
+}

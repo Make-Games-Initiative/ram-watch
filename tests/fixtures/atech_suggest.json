@@ -1,0 +1,14 @@
+{
+  "_comment": "SYNTHETIC fixture shaped like a Shopify /search/suggest.json response (only the fields the adapter reads). Titles, prices and URLs are made up.",
+  "resources": {
+    "results": {
+      "products": [
+        {"id": 2001, "handle": "example-64gb-ddr4-2666-lrdimm-a", "title": "EX-1001 - Example 64GB DDR4-2666 LRDIMM Server RAM Memory", "price": "199.00", "url": "https://example.com/products/example-64gb-ddr4-2666-lrdimm-a?_pos=1", "available": true},
+        {"id": 2002, "handle": "example-64gb-ddr4-2933-lrdimm-b", "title": "EX-1002 - Example 64GB DDR4-2933 LRDIMM PC4-23466 Server RAM Memory", "price": "229.50", "url": "/products/example-64gb-ddr4-2933-lrdimm-b?_pos=2", "available": true},
+        {"id": 2003, "handle": "example-64gb-ddr4-3200-lrdimm-c", "title": "Replacement for Samsung M386A8K40BM2-CTD7Q | 64GB PC4-2666 LRDIMM Memory RAM", "price": "245.00", "url": "/products/example-64gb-ddr4-3200-lrdimm-c", "available": false},
+        {"id": 2004, "handle": "example-32gb-ddr4-2666-rdimm-d", "title": "EX-1004 - Example 32GB DDR4-2666 RDIMM Server RAM Memory", "price": "89.00", "url": "/products/example-32gb-ddr4-2666-rdimm-d", "available": true},
+        {"handle": "example-no-price-e", "title": "EX-1005 - Example 64GB DDR4-2666 LRDIMM Server RAM Memory", "price": null}
+      ]
+    }
+  }
+}
